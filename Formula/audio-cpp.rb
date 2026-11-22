@@ -1,8 +1,8 @@
 class AudioCpp < Formula
   desc "C++ audio inference engine powered by ggml"
   homepage "https://github.com/0xShug0/audio.cpp"
-  url "https://github.com/0xShug0/audio.cpp/archive/refs/tags/v0.9.5.tar.gz"
-  sha256 "7bf671a56e40c2d5b3a6b5cfa7e931c9e22b7e1b9a7cb76e85851e0d4de2d21c"
+  url "https://github.com/0xShug0/audio.cpp/archive/refs/tags/v0.9.6.tar.gz"
+  sha256 "f7441650c0ff61882b6bff8273c3c80459a4e47c82bf87a1d6dad3eb4e450413"
   license "Apache-2.0"
 
   depends_on "cmake" => :build

@@ -31,13 +31,15 @@ class AudioCpp < Formula
     inreplace "app/server/runtime.cpp",
               'config_.models_root.value_or(binary_directory / "models")',
               "config_.models_root.value_or(std::filesystem::path(\"#{var}/audio-cpp/models\"))"
+    boringssl_source_dir = buildpath/"boringssl"
+    metal_enabled = OS.mac? ? "ON" : "OFF"
     args = std_cmake_args + %W[
       -DAUDIOCPP_DEPLOYMENT_BUILD=ON
       -DAUDIOCPP_BUILD_NATIVE_MODEL_MANAGER=ON
-      -DAUDIOCPP_BORINGSSL_SOURCE_DIR=#{buildpath/"boringssl"}
+      -DAUDIOCPP_BORINGSSL_SOURCE_DIR=#{boringssl_source_dir}
       -DENGINE_ENABLE_OPENMP=ON
       -DENGINE_ENABLE_NATIVE_CPU=ON
-      -DENGINE_ENABLE_METAL=#{OS.mac? ? "ON" : "OFF"}
+      -DENGINE_ENABLE_METAL=#{metal_enabled}
       -DENGINE_BUILD_EXAMPLES=OFF
       -DENGINE_BUILD_TESTS=OFF
       -DENGINE_BUILD_WARMBENCH=OFF
